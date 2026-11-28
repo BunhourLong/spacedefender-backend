@@ -1,0 +1,9 @@
+.git
+.github
+.agents
+.vscode
+.env*
+*.pem
+*.key
+scripts
+*.md
