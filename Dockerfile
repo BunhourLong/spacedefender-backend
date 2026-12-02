@@ -9,5 +9,6 @@ FROM scratch AS runtime
 WORKDIR /app
 COPY --from=build /out/server ./server
 USER 65532:65532
-EXPOSE 8080
+# HTTPS (room API) on TCP and WebTransport (HTTP/3, QUIC) on UDP share one port.
+EXPOSE 8443/tcp 8443/udp
 ENTRYPOINT ["/app/server"]
